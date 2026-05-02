@@ -1,26 +1,114 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: #0a0a0b;
+  --color-surface: #18181b;
+  --color-surface-elevated: #27272a;
+  --color-purple: #9146ff;
+  --color-purple-glow: #772ce8;
+  --color-cyan: #00f0ff;
+  --color-pink: #ff44cc;
+  --color-text: #fafafa;
+  --color-text-muted: #a1a1aa;
+  --color-border: #27272a;
+  --color-success: #00ff88;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
 }
+
+/* ─────────── GRADIENT UTILITIES ─────────── */
+.gradient-purple {
+  background: linear-gradient(135deg, #9146ff 0%, #772ce8 50%, #5c16c5 100%);
+}
+.gradient-cyan {
+  background: linear-gradient(135deg, #00f0ff 0%, #00b8cc 100%);
+}
+.gradient-pink {
+  background: linear-gradient(135deg, #ff44cc 0%, #c936a0 100%);
+}
+.gradient-hero {
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(145,70,255,0.25) 0%, transparent 70%),
+              radial-gradient(ellipse 50% 50% at 80% 50%, rgba(0,240,255,0.10) 0%, transparent 70%),
+              #0a0a0b;
+}
+.gradient-card {
+  background: linear-gradient(180deg, rgba(145,70,255,0.08) 0%, rgba(0,0,0,0) 100%);
+}
+.gradient-text {
+  background: linear-gradient(135deg, #9146ff 0%, #ff44cc 50%, #00f0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─────────── GLOW EFFECTS ─────────── */
+.glow-purple {
+  box-shadow: 0 0 40px rgba(145,70,255,0.20), 0 0 80px rgba(145,70,255,0.08);
+}
+.glow-purple-hover:hover {
+  box-shadow: 0 0 60px rgba(145,70,255,0.35), 0 0 120px rgba(145,70,255,0.15);
+  transform: translateY(-2px);
+}
+.glow-cyan {
+  box-shadow: 0 0 30px rgba(0,240,255,0.15), 0 0 60px rgba(0,240,255,0.05);
+}
+.glow-card {
+  box-shadow: 0 0 0 1px rgba(145,70,255,0.10), 0 4px 24px rgba(0,0,0,0.4);
+}
+.glow-card-hover:hover {
+  box-shadow: 0 0 0 1px rgba(145,70,255,0.30), 0 8px 40px rgba(145,70,255,0.15);
+  transform: translateY(-4px);
+}
+
+/* ─────────── ANIMATIONS ─────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 40px rgba(145,70,255,0.20); }
+  50%      { box-shadow: 0 0 60px rgba(145,70,255,0.35); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-in  { animation: fadeInUp 0.6s ease-out both; }
+.animate-in-1 { animation-delay: 0.0s; }
+.animate-in-2 { animation-delay: 0.1s; }
+.animate-in-3 { animation-delay: 0.2s; }
+.animate-in-4 { animation-delay: 0.3s; }
+.animate-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+/* ─────────── SCROLLBAR (dark) ─────────── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-surface-elevated); }
