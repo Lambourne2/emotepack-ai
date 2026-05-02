@@ -1,114 +1,107 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #0a0a0b;
-  --color-surface: #18181b;
-  --color-surface-elevated: #27272a;
-  --color-purple: #9146ff;
-  --color-purple-glow: #772ce8;
-  --color-cyan: #00f0ff;
-  --color-pink: #ff44cc;
+  --color-bg: #09090b;
+  --color-surface: #131316;
+  --color-surface-alt: #1a1a1f;
+  --color-surface-raised: #1f1f24;
+  --color-purple: #8b5cf6;
+  --color-purple-soft: #a78bfa;
+  --color-purple-subtle: #7c3aed;
+  --color-cyan: #22d3ee;
+  --color-cyan-subtle: #06b6d4;
+  --color-pink: #f472b6;
   --color-text: #fafafa;
-  --color-text-muted: #a1a1aa;
+  --color-text-secondary: #a1a1aa;
+  --color-text-tertiary: #71717a;
   --color-border: #27272a;
-  --color-success: #00ff88;
+  --color-border-subtle: #1f1f23;
+  --color-success: #34d399;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
-/* ─────────── GRADIENT UTILITIES ─────────── */
-.gradient-purple {
-  background: linear-gradient(135deg, #9146ff 0%, #772ce8 50%, #5c16c5 100%);
-}
-.gradient-cyan {
-  background: linear-gradient(135deg, #00f0ff 0%, #00b8cc 100%);
-}
-.gradient-pink {
-  background: linear-gradient(135deg, #ff44cc 0%, #c936a0 100%);
-}
-.gradient-hero {
-  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(145,70,255,0.25) 0%, transparent 70%),
-              radial-gradient(ellipse 50% 50% at 80% 50%, rgba(0,240,255,0.10) 0%, transparent 70%),
-              #0a0a0b;
-}
-.gradient-card {
-  background: linear-gradient(180deg, rgba(145,70,255,0.08) 0%, rgba(0,0,0,0) 100%);
-}
+/* ─────────── GRADIENTS ─────────── */
 .gradient-text {
-  background: linear-gradient(135deg, #9146ff 0%, #ff44cc 50%, #00f0ff 100%);
+  background: linear-gradient(135deg, #a78bfa 0%, #c084fc 35%, #f472b6 70%, #fb7185 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+.gradient-text-subtle {
+  background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.gradient-hero {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(139,92,246,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 85% 60%, rgba(34,211,238,0.06) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 15% 80%, rgba(244,114,182,0.05) 0%, transparent 70%),
+    #09090b;
+}
 
-/* ─────────── GLOW EFFECTS ─────────── */
-.glow-purple {
-  box-shadow: 0 0 40px rgba(145,70,255,0.20), 0 0 80px rgba(145,70,255,0.08);
-}
-.glow-purple-hover:hover {
-  box-shadow: 0 0 60px rgba(145,70,255,0.35), 0 0 120px rgba(145,70,255,0.15);
-  transform: translateY(-2px);
-}
-.glow-cyan {
-  box-shadow: 0 0 30px rgba(0,240,255,0.15), 0 0 60px rgba(0,240,255,0.05);
+/* ─────────── GLOWS (restrained) ─────────── */
+.glow-subtle {
+  box-shadow: 0 0 0 1px rgba(139,92,246,0.12), 0 4px 32px rgba(139,92,246,0.06);
 }
 .glow-card {
-  box-shadow: 0 0 0 1px rgba(145,70,255,0.10), 0 4px 24px rgba(0,0,0,0.4);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 1px 3px rgba(0,0,0,0.4);
 }
-.glow-card-hover:hover {
-  box-shadow: 0 0 0 1px rgba(145,70,255,0.30), 0 8px 40px rgba(145,70,255,0.15);
-  transform: translateY(-4px);
+.glow-card-raised {
+  box-shadow: 0 0 0 1px rgba(139,92,246,0.10), 0 8px 40px rgba(0,0,0,0.5);
 }
 
 /* ─────────── ANIMATIONS ─────────── */
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 @keyframes fadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 40px rgba(145,70,255,0.20); }
-  50%      { box-shadow: 0 0 60px rgba(145,70,255,0.35); }
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
 }
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50%      { transform: translateY(-6px); }
+@keyframes subtlePulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.6; }
 }
-@keyframes gradientShift {
-  0%   { background-position: 0% 50%; }
-  50%  { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+@keyframes shimmer {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
 }
 
-.animate-in  { animation: fadeInUp 0.6s ease-out both; }
-.animate-in-1 { animation-delay: 0.0s; }
-.animate-in-2 { animation-delay: 0.1s; }
-.animate-in-3 { animation-delay: 0.2s; }
-.animate-in-4 { animation-delay: 0.3s; }
-.animate-pulse-glow { animation: pulseGlow 3s ease-in-out infinite; }
+.animate-fade-up    { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.animate-fade-up-1  { animation-delay: 0.0s; }
+.animate-fade-up-2  { animation-delay: 0.1s; }
+.animate-fade-up-3  { animation-delay: 0.2s; }
+.animate-fade-up-4  { animation-delay: 0.3s; }
+.animate-fade-up-5  { animation-delay: 0.4s; }
+.animate-fade-in    { animation: fadeIn 0.5s ease-out both; }
+.animate-fade-in-1  { animation-delay: 0.6s; }
+.animate-scale-in   { animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
 
-/* ─────────── SCROLLBAR (dark) ─────────── */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--color-bg); }
-::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-surface-elevated); }
+/* ─────────── SCROLLBAR ─────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-text-tertiary); }
+
+/* ─────────── SELECTION ─────────── */
+::selection { background: rgba(139,92,246,0.3); color: white; }
